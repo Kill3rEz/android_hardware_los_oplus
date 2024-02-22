@@ -5,18 +5,20 @@
 
 package com.oplus.content;
 
+import android.os.SystemProperties;
 import android.text.TextUtils;
 
 import java.util.List;
 
 public class OplusFeatureConfigManager {
-    public static OplusFeatureConfigManager sInstance = null;
+
+    public static OplusFeatureConfigManager sOplusFeatureConfigManager = null;
 
     public static OplusFeatureConfigManager getInstance() {
         if (sInstance == null) {
             sInstance = new OplusFeatureConfigManager();
         }
-        return sInstance;
+        return sOplusFeatureConfigManager;
     }
 
     public boolean hasFeature(String featureName) {
