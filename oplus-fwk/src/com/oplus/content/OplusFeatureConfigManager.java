@@ -1,8 +1,3 @@
-/*
- * Copyright (C) 2024 The LineageOS Project
- * SPDX-License-Identifier: Apache-2.0
- */
-
 package com.oplus.content;
 
 import android.os.SystemProperties;
@@ -47,4 +42,14 @@ public class OplusFeatureConfigManager {
     public interface OnFeatureObserver {
         default void onFeatureUpdate(List<String> features) {}
     }
+
+    public interface OnFeatureActionObserver {
+        default void onFeaturesActionUpdate(String action, String actionValue, int featureID) {}
+    }
+
+    public interface OnFeatureMapObserver {
+        default void onFeatureUpdate(List<String> list, int featureID) {}
+    }
+
+
 }
