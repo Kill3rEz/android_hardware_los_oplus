@@ -19,6 +19,7 @@ cc_library_static {
         default: [],
     }),
     header_libs: [
+        "libhardware_headers",
         "vendor.oplus.hardware.touch-headers",
     ],
     shared_libs: [
