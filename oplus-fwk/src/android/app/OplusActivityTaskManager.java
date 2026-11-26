@@ -7,6 +7,7 @@ import android.os.RemoteException;
 import com.oplus.app.OplusAppInfo;
 import java.util.ArrayList;
 import java.util.List;
+import com.oplus.app.OplusTaskInfoChangeListener;
 
 /* loaded from: classes.dex */
 public class OplusActivityTaskManager extends OplusBaseActivityTaskManager implements IOplusActivityTaskManager {
@@ -86,5 +87,18 @@ public class OplusActivityTaskManager extends OplusBaseActivityTaskManager imple
             data.recycle();
             reply.recycle();
         }
+    }
+
+    public List<?> getVisibleTasks(int displayId) {
+        return new ArrayList<>();
+    }
+
+    public boolean registerTaskInfoChangeListener(OplusTaskInfoChangeListener listener, int type,
+            int flags) {
+        return false;
+    }
+
+    public boolean unregisterTaskInfoChangeListener(OplusTaskInfoChangeListener listener) {
+        return false;
     }
 }

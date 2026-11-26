@@ -2,6 +2,7 @@ package android.os;
 
 import android.content.Context;
 import android.view.KeyEvent;
+import android.util.ArrayMap;
 
 /**
  * Stub for ColorOS's global key-event observer service.
@@ -44,6 +45,16 @@ public class OplusKeyEventManager {
     }
 
     public boolean unregisterKeyEventObserver(Context context, OnKeyEventObserver observer) {
+        return false;
+    }
+
+    public boolean registerKeyEventInterceptor(Context context, String name,
+            OnKeyEventObserver observer, ArrayMap<Integer, Integer> keys) {
+        return false;
+    }
+
+    public boolean unregisterKeyEventInterceptor(Context context, String name,
+            OnKeyEventObserver observer) {
         return false;
     }
 }

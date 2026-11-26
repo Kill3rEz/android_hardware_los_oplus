@@ -14,4 +14,7 @@ public class FlexibleWindowManager {
     public int getFlexibleWindowState(Activity activity) {
         return 0;
     }
+
+    public void removeEmbeddedContainerTask(int taskId, int flags) {
+    }
 }

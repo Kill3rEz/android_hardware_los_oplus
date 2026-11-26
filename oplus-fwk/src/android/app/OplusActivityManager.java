@@ -9,6 +9,7 @@ import android.os.Parcel;
 import android.os.RemoteException;
 import com.oplus.app.OplusAppInfo;
 import java.util.List;
+import android.content.Intent;
 
 /* loaded from: classes.dex */
 public class OplusActivityManager extends OplusBaseActivityManager implements IOplusActivityManager, IOplusActivityTaskManager {
@@ -140,5 +141,12 @@ public class OplusActivityManager extends OplusBaseActivityManager implements IO
 
     public List<ActivityManager.RunningAppProcessInfo> getRunningAppProcesses() throws RemoteException {
         return new java.util.ArrayList<>();
+    }
+
+    public boolean requestDeviceFolded(int state, boolean folded) {
+        return false;
+    }
+
+    public void startActivity(Intent intent) {
     }
 }

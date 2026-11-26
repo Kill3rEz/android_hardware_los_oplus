@@ -115,4 +115,9 @@ public class ViewRootImpl {
             this.mFrameDrawingCallback.onFrameDraw(l);
         }
     }
+
+    public void registerRtFrameCallback(
+            com.oplus.wrapper.graphics.HardwareRenderer.FrameDrawingCallback callback) {
+        this.mViewRootImpl.registerRtFrameCallback(frame -> callback.onFrameDraw(frame));
+    }
 }

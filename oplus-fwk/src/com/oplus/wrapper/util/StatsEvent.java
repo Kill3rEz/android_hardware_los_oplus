@@ -39,6 +39,10 @@ public final class StatsEvent {
             return this;
         }
 
+        public Builder writeBoolean(boolean value) {
+            return this;
+        }
+
         public Builder writeString(String value) {
             return this;
         }
