@@ -149,4 +149,32 @@ public class OplusActivityManager extends OplusBaseActivityManager implements IO
 
     public void startActivity(Intent intent) {
     }
+
+    public static List<ActivityManager.RunningTaskInfo> getFilteredTasks(int num,
+            boolean filterOnlyVisibleRecents) {
+        return null;
+    }
+
+    public boolean isAppCallRefuseMode() throws RemoteException {
+        return false;
+    }
+
+    public void setAppCallRefuseMode(boolean enable) throws RemoteException {
+    }
+
+    public void setChildSpaceMode(boolean mode) throws RemoteException {
+    }
+
+    public void setAllowLaunchApps(List<String> allowLaunchApps) throws RemoteException {
+    }
+
+    public void handleAppFromControlCenter(String pkgName, int uid) throws RemoteException {
+    }
+
+    public void addPreventIndulgeList(List<String> pkgNames) throws RemoteException {
+    }
+
+    public List<String> getTaskPkgList(int taskId) throws RemoteException {
+        return java.util.Collections.emptyList();
+    }
 }

@@ -7,4 +7,7 @@ public final class OplusInputMethodManager {
     public static OplusInputMethodManager getInstance() {
         return INSTANCE;
     }
+
+    public void setShowSoftInputEnabled(boolean enabled) {
+    }
 }

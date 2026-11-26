@@ -134,4 +134,8 @@ public class IdProviderImpl {
                     : FALLBACK_SEED;
         }
     }
+
+    public String getOpenid(Context context, String type) {
+        return getStdid(context, type);
+    }
 }

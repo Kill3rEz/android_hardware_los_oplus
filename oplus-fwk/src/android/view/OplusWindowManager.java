@@ -8,6 +8,10 @@ import android.window.ScreenCaptureInternal;
 
 import com.oplus.app.OplusScreenShotOptions;
 import com.oplus.app.OplusScreenShotResult;
+import android.graphics.Rect;
+import android.os.RemoteException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class OplusWindowManager {
 
@@ -70,5 +74,24 @@ public class OplusWindowManager {
         result.mColorSpaceNamed = colorSpace != null
                 ? colorSpace.getDataSpace() : DataSpace.DATASPACE_SRGB;
         return result;
+    }
+
+    public boolean isInputShow() throws RemoteException {
+        return false;
+    }
+
+    public void getFocusedWindowFrame(Rect frame) throws RemoteException {
+    }
+
+    public int getLongshotSurfaceLayerByType(int type) throws RemoteException {
+        return 0;
+    }
+
+    public List<?> getAllVisibleWindowInfo() throws RemoteException {
+        return new ArrayList<>();
+    }
+
+    public List<Rect> getSplitAreaRegion() throws RemoteException {
+        return new ArrayList<>();
     }
 }

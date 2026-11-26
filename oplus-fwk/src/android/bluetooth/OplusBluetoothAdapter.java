@@ -31,4 +31,8 @@ public class OplusBluetoothAdapter {
     public boolean setPageScanInterval(int interval) {
         return false;
     }
+
+    public int getBluetoothConnectionCount() {
+        return 0;
+    }
 }

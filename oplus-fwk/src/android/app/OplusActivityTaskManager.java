@@ -101,4 +101,7 @@ public class OplusActivityTaskManager extends OplusBaseActivityTaskManager imple
     public boolean unregisterTaskInfoChangeListener(OplusTaskInfoChangeListener listener) {
         return false;
     }
+
+    public void invalidateSnapshotForSurfacePreview(String pkg) throws RemoteException {
+    }
 }

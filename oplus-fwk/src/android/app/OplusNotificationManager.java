@@ -9,4 +9,19 @@ public class OplusNotificationManager {
     public String getStdid(String pkg, int uid, String type) throws RemoteException {
         return "";
     }
+
+    public boolean isDriveNavigationMode(String pkg, int userId) {
+        return false;
+    }
+
+    public String[] getEnableNavigationApps(int userId) {
+        return new String[0];
+    }
+
+    public boolean isSuppressedByDriveMode(int userId) {
+        return false;
+    }
+
+    public void setSuppressedByDriveMode(boolean mode, int userId) {
+    }
 }

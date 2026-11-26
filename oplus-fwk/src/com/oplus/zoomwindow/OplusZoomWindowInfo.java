@@ -2,6 +2,8 @@ package com.oplus.zoomwindow;
 
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.graphics.Rect;
+import android.os.Bundle;
 
 public class OplusZoomWindowInfo implements Parcelable {
 
@@ -34,4 +36,24 @@ public class OplusZoomWindowInfo implements Parcelable {
     public void writeToParcel(Parcel dest, int flags) {}
 
     public void readFromParcel(Parcel in) {}
+
+    public String cpnName;
+    public int cvActionFlag;
+    public Bundle extension;
+    public int inputMethodType;
+    public boolean inputShow;
+    public int lastExitMethod;
+    public float leftScaleOfFloatHandleCenter;
+    public String lockPkg;
+    public int lockUserId;
+    public float rightScaleOfFloatHandleCenter;
+    public int rotation;
+    public float scale;
+    public int sideOfFloatHandle;
+    public int systemRotation;
+    public boolean windowShown;
+    public int windowType;
+    public String zoomPkg;
+    public Rect zoomRect;
+    public int zoomUserId;
 }

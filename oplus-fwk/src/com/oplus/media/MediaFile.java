@@ -4,6 +4,9 @@ import android.webkit.MimeTypeMap;
 
 import java.util.HashMap;
 import java.util.Locale;
+import android.content.Context;
+import android.net.Uri;
+import android.provider.Settings;
 
 public class MediaFile {
     public static final int FILE_TYPE_MP3 = 1;
@@ -259,5 +262,109 @@ public class MediaFile {
 
     private static String normalizeMimeType(String mimeType) {
         return mimeType == null ? "" : mimeType.toLowerCase(Locale.ROOT);
+    }
+
+    public static boolean isRawImageFileType(int fileType) {
+        return fileType >= 300 && fileType <= 309;
+    }
+
+    public static boolean isDrmFileType(int fileType) {
+        return fileType == 51;
+    }
+
+    public static boolean isCompressFileType(int fileType) {
+        return (fileType >= 10001 && fileType <= 10002) || fileType == 107;
+    }
+
+    public static boolean isApkFileType(int fileType) {
+        return fileType == 10011;
+    }
+
+    public static Uri getDefaultAlarmUri(Context context) {
+        return getUriFor(context, "oplus_customize_default_alarm");
+    }
+
+    public static Uri getDefaultNotificationUri(Context context) {
+        return getUriFor(context, "oplus_customize_default_notification");
+    }
+
+    public static Uri getDefaultSmsNotificationUri(Context context) {
+        return getUriFor(context, "oplus_customize_default_sms_notification_sound");
+    }
+
+    private static Uri getUriFor(Context context, String name) {
+        String value = Settings.System.getString(context.getContentResolver(), name);
+        return value != null ? Uri.parse(value) : null;
+    }
+
+    public static boolean isAudioMimeType(String mimeType) {
+        return normalizeMimeType(mimeType).startsWith("audio/");
+    }
+
+    public static boolean isVideoMimeType(String mimeType) {
+        return normalizeMimeType(mimeType).startsWith("video/");
+    }
+
+    public static boolean isImageMimeType(String mimeType) {
+        return normalizeMimeType(mimeType).startsWith("image/");
+    }
+
+    public static boolean isRawImageMimeType(String mimeType) {
+        switch (normalizeMimeType(mimeType)) {
+            case "image/x-adobe-dng":
+            case "image/tiff":
+            case "image/x-canon-cr2":
+            case "image/x-nikon-nrw":
+            case "image/x-nikon-nef":
+            case "image/x-sony-arw":
+            case "image/x-panasonic-rw2":
+            case "image/x-olympus-orf":
+            case "image/x-pentax-pef":
+            case "image/x-samsung-srw":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public static boolean isDocMimeType(String mimeType) {
+        switch (normalizeMimeType(mimeType)) {
+            case "text/comma-separated-values":
+            case "application/epub+zip":
+            case "application/pdf":
+            case "text/html":
+            case "application/vnd.openxmlformats-officedocument.presentationml.presentation":
+            case "application/vnd.ms-powerpoint":
+            case "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+            case "text/csv":
+            case "text/calendar":
+            case "application/vnd.ms-excel":
+            case "text/x-vcalendar":
+            case "text/x-vcard":
+            case "text/plain":
+            case "application/msword":
+            case "chemical/x-chemdraw":
+            case "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    public static String getFileTitle(String path) {
+        int lastSlash = path.lastIndexOf('/');
+        if (lastSlash >= 0 && lastSlash + 1 < path.length()) {
+            path = path.substring(lastSlash + 1);
+        }
+        int lastDot = path.lastIndexOf('.');
+        return lastDot > 0 ? path.substring(0, lastDot) : path;
+    }
+
+    public static String getMimeType(String path, int formatCode) {
+        return android.media.MediaFile.getMimeType(path, formatCode);
+    }
+
+    public static int getFormatCode(String path, String mimeType) {
+        return android.media.MediaFile.getFormatCode(path, mimeType);
     }
 }

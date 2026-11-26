@@ -1,6 +1,8 @@
 package com.oplus.app;
 
 import android.os.UserHandle;
+import java.util.HashMap;
+import java.util.Map;
 
 public class OPlusAccessControlManager {
     private static volatile OPlusAccessControlManager sInstance = null;
@@ -26,5 +28,21 @@ public class OPlusAccessControlManager {
 
     public boolean isEncryptedPackage(String packageName, int userId) {
         return true;
+    }
+
+    public Map<String, Integer> getAccessControlAppsInfo(String type, int userId) {
+        return new HashMap<>();
+    }
+
+    public boolean getAccessControlEnabled(String type, int userId) {
+        return false;
+    }
+
+    public boolean getApplicationAccessControlEnabledAsUser(String packageName, int userId) {
+        return false;
+    }
+
+    public Map<String, Integer> getPrivacyAppInfo(int userId) {
+        return new HashMap<>();
     }
 }

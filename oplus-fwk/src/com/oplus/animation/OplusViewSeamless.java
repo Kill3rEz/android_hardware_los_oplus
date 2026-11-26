@@ -20,6 +20,8 @@ import android.view.View;
 public class OplusViewSeamless {
 
     public static class AnimationCallback {
+        public void onAnimationEnd(boolean isOpen) {
+        }
     }
 
     private OplusViewSeamless() {
