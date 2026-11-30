@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Parcel;
 import android.os.RemoteException;
 import com.oplus.app.OplusAppInfo;
+import com.oplus.osense.complexscene.OplusComplexSceneObserver;
 import java.util.List;
 import android.content.Intent;
 
@@ -144,6 +145,20 @@ public class OplusActivityManager extends OplusBaseActivityManager implements IO
     }
 
     public boolean requestDeviceFolded(int state, boolean folded) {
+        return false;
+    }
+
+    // The ColorOS 17 camera calls these from the preview thread to watch floating
+    // windows. NoSuchMethodError is an Error, so the camera's RemoteException catch
+    // does not save the process. Stock returns false when the osense service is
+    // absent, and the camera ignores the result.
+    public boolean registerComplexSceneObserver(Bundle bundle, OplusComplexSceneObserver observer)
+            throws RemoteException {
+        return false;
+    }
+
+    public boolean unregisterComplexSceneObserver(Bundle bundle, OplusComplexSceneObserver observer)
+            throws RemoteException {
         return false;
     }
 
