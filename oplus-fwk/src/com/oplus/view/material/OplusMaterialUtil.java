@@ -2,6 +2,8 @@ package com.oplus.view.material;
 
 import android.view.View;
 
+import java.util.Set;
+
 public final class OplusMaterialUtil {
     private OplusMaterialUtil() {
     }
@@ -29,6 +31,22 @@ public final class OplusMaterialUtil {
     }
 
     public static boolean setCornerParams(View view, OplusMaterialCornerParams params) {
+        return false;
+    }
+
+    public static boolean setBaseParams(View view, OplusMaterialBaseParams params) {
+        return false;
+    }
+
+    public static boolean setMetaBallParams(View view, OplusMaterialMetaBallParams params) {
+        return false;
+    }
+
+    public static boolean setMetaBallChain(View subjectView, Set<View> observerViews) {
+        return false;
+    }
+
+    public static boolean setMetaBallChain(Set<View> views) {
         return false;
     }
 }
