@@ -17,7 +17,7 @@ android_app {
 
     static_libs: [
         "androidx.preference_preference",
-        "org.lineageos.settings.resources",
+        "co.aospa.resources",
     ] + select(soong_config_variable("oplus_memc", "enabled"), {
         true: ["//hardware/pixelworks/interfaces:vendor.pixelworks.hardware.display-V2-java"],
         default: [],
